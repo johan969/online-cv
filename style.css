@@ -1,0 +1,210 @@
+CSS,
+
+:root {
+    --bg-color: #f4f6f9;
+    --text-color: #2c3e50;
+    --header-bg: #111827;
+    --header-text: #ffffff;
+    --card-bg: #ffffff;
+    --accent-color: #2563eb;
+    --border-color: #e5e7eb;
+    --tag-bg: #eff6ff;
+    --tag-text: #1e40af;
+}
+
+[data-theme="dark"] {
+    --bg-color: #0f172a;
+    --text-color: #e2e8f0;
+    --header-bg: #020617;
+    --header-text: #ffffff;
+    --card-bg: #1e293b;
+    --accent-color: #38bdf8;
+    --border-color: #334155;
+    --tag-bg: #1e293b;
+    --tag-text: #38bdf8;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+
+
+.container {
+    width: 100%;
+    max-width: 750px; /* Perfekt bredd för ett CV så det ser ut som ett dokument */
+    margin: 0 auto;   /* Detta skjuter in lika mycket marginal på höger och vänster sida */
+    box-sizing: border-box;
+}
+
+header {
+    background-color: var(--header-bg);
+    color: var(--header-text);
+    padding: 30px 0;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.subtitle {
+    margin: 5px 0 0 0;
+    font-size: 1.1rem;
+    opacity: 0.85;
+}
+
+#theme-toggle {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+#theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.contact-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 30px 0;
+    padding: 20px;
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+}
+
+.contact-item i {
+    color: var(--accent-color);
+}
+
+.contact-info a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.contact-info a:hover {
+    color: var(--accent-color);
+}
+
+h2 {
+    color: var(--accent-color);
+    font-size: 1.4rem;
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    padding: 24px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.card h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.date {
+    font-size: 0.9rem;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+.institution {
+    margin: 5px 0 15px 0;
+    font-weight: 500;
+    color: var(--accent-color);
+}
+
+ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 6px;
+}
+
+.sub-roles {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    opacity: 0.9;
+    font-style: italic;
+}
+
+.skills-tags {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.tag {
+    background-color: var(--tag-bg);
+    color: var(--tag-text);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    border: 1px solid var(--border-color);
+}
+
+.two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+footer {
+    text-align: center;
+    padding: 40px 0;
+    font-size: 0.85rem;
+    opacity: 0.7;
+    border-top: 1px solid var(--border-color);
+}
+
+@media (max-width: 650px) {
+    .header-content { flex-direction: column; text-align: center; gap: 15px; }
+    .card-header { flex-direction: column; gap: 5px; }
+    .two-column { grid-template-columns: 1fr; gap: 0; }
+}
